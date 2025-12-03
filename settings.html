@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arkham - Paramètres</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            padding: 30px;
+            min-width: 600px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(15, 15, 15, 0.95);
+            border-radius: 15px;
+            padding: 25px 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.3em;
+            margin: 30px 0 15px 0;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .section {
+            background: rgba(15, 15, 15, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .api-key-group {
+            margin-bottom: 25px;
+        }
+
+        .api-key-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .api-key-group small {
+            display: block;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95em;
+            font-family: 'Courier New', monospace;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #ffffff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: #ffffff;
+            border: none;
+            border-radius: 8px;
+            color: #0a0a0a;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        button.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        button.danger {
+            background: #ff4444;
+            color: #ffffff;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-message svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .status-message.success {
+            background: rgba(68, 255, 68, 0.1);
+            border: 1px solid #44ff44;
+            color: #44ff44;
+        }
+
+        .status-message.error {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+        }
+
+        .info-box {
+            background: rgba(74, 158, 255, 0.1);
+            border: 1px solid #4a9eff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .info-box svg {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            margin-top: 2px;
+        }
+
+        .info-box a {
+            color: #4a9eff;
+            text-decoration: none;
+        }
+
+        .info-box a:hover {
+            text-decoration: underline;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 1v6m0 6v6"></path>
+                <path d="M4.22 4.22l4.24 4.24m7.08 7.08l4.24 4.24"></path>
+                <path d="M1 12h6m6 0h6"></path>
+                <path d="M4.22 19.78l4.24-4.24m7.08-7.08l4.24-4.24"></path>
+            </svg>
+            <div>
+                <h1>Paramètres Arkham OSINT</h1>
+                <p style="color: #888; margin-top: 10px;">Configuration des API Keys et options</p>
+            </div>
+        </header>
+
+        <div id="statusMessage" class="status-message"></div>
+
+        <div class="section">
+            <h2>
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                </svg>
+                API Keys
+            </h2>
+            
+            <div class="info-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4a9eff" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <div>
+                    Les API Keys sont stockées localement dans votre navigateur et ne sont jamais partagées.<br>
+                    Pour obtenir vos clés gratuites, visitez les liens ci-dessous.
+                </div>
+            </div>
+
+            <div class="api-key-group">
+                <label for="hunterKey">Hunter.io API Key</label>
+                <small>Email verification - <a href="https://hunter.io/users/sign_up" target="_blank">S'inscrire (25 req/mois gratuit)</a></small>
+                <input type="password" id="hunterKey" placeholder="Entrez votre clé API Hunter.io">
+            </div>
+
+            <div class="api-key-group">
+                <label for="ipinfoKey">IPinfo.io API Key</label>
+                <small>IP Geolocation - <a href="https://ipinfo.io/signup" target="_blank">S'inscrire (50k req/mois gratuit)</a></small>
+                <input type="password" id="ipinfoKey" placeholder="Entrez votre clé API IPinfo.io">
+            </div>
+
+            <div class="api-key-group">
+                <label for="whoisxmlKey">WhoisXML API Key</label>
+                <small>Domain WHOIS - <a href="https://whoisxmlapi.com/signup" target="_blank">S'inscrire (500 req/mois gratuit)</a></small>
+                <input type="password" id="whoisxmlKey" placeholder="Entrez votre clé API WhoisXML">
+            </div>
+
+            <div class="api-key-group">
+                <label for="abstractKey">Abstract API Key</label>
+                <small>Phone validation - <a href="https://app.abstractapi.com/users/signup" target="_blank">S'inscrire (250 req/mois gratuit)</a></small>
+                <input type="password" id="abstractKey" placeholder="Entrez votre clé API Abstract">
+            </div>
+
+            <div class="api-key-group">
+                <label for="hibpKey">HaveIBeenPwned API Key (Optionnel)</label>
+                <small>Breach checker - <a href="https://haveibeenpwned.com/API/Key" target="_blank">Obtenir une clé (payant)</a></small>
+                <input type="password" id="hibpKey" placeholder="Entrez votre clé API HIBP (optionnel)">
+            </div>
+
+            <div class="api-key-group">
+                <label for="shodan">Shodan API Key (Optionnel)</label>
+                <small>Advanced IP/Port scanning - <a href="https://account.shodan.io/register" target="_blank">S'inscrire (100 req/mois gratuit)</a></small>
+                <input type="password" id="shodan" placeholder="Entrez votre clé API Shodan">
+            </div>
+
+            <div class="api-key-group">
+                <label for="virustotal">VirusTotal API Key (Optionnel)</label>
+                <small>Malware/URL scanning - <a href="https://www.virustotal.com/gui/join-us" target="_blank">S'inscrire (500 req/jour gratuit)</a></small>
+                <input type="password" id="virustotal" placeholder="Entrez votre clé API VirusTotal">
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6m-9-9h6m6 0h6"></path>
+                </svg>
+                Options
+            </h2>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="saveHistory" checked>
+                <label for="saveHistory">Sauvegarder l'historique des recherches</label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="autoDetect" checked>
+                <label for="autoDetect">Détection automatique du type de recherche</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Données
+            </h2>
+            <p style="color: #888; margin-bottom: 15px;">Gérer vos données locales</p>
+            
+            <div class="button-group">
+                <button class="danger" onclick="clearAllData()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    Effacer tout
+                </button>
+                <button class="secondary" onclick="clearHistoryOnly()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Effacer l'historique
+                </button>
+                <button class="secondary" onclick="exportData()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Exporter
+                </button>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button onclick="saveSettings()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                Enregistrer
+            </button>
+            <button class="secondary" onclick="window.close()">Annuler</button>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', loadSettings);
+
+        async function loadSettings() {
+            chrome.storage.local.get(['apiKeys', 'settings'], (data) => {
+                if (data.apiKeys) {
+                    document.getElementById('hunterKey').value = data.apiKeys.hunter || '';
+                    document.getElementById('ipinfoKey').value = data.apiKeys.ipinfo || '';
+                    document.getElementById('whoisxmlKey').value = data.apiKeys.whoisxml || '';
+                    document.getElementById('abstractKey').value = data.apiKeys.abstract || '';
+                    document.getElementById('hibpKey').value = data.apiKeys.hibp || '';
+                    document.getElementById('shodan').value = data.apiKeys.shodan || '';
+                    document.getElementById('virustotal').value = data.apiKeys.virustotal || '';
+                }
+
+                if (data.settings) {
+                    document.getElementById('saveHistory').checked = data.settings.saveHistory !== false;
+                    document.getElementById('autoDetect').checked = data.settings.autoDetectType !== false;
+                }
+            });
+        }
+
+        function saveSettings() {
+            const apiKeys = {
+                hunter: document.getElementById('hunterKey').value.trim(),
+                ipinfo: document.getElementById('ipinfoKey').value.trim(),
+                whoisxml: document.getElementById('whoisxmlKey').value.trim(),
+                abstract: document.getElementById('abstractKey').value.trim(),
+                hibp: document.getElementById('hibpKey').value.trim(),
+                shodan: document.getElementById('shodan').value.trim(),
+                virustotal: document.getElementById('virustotal').value.trim()
+            };
+
+            const settings = {
+                saveHistory: document.getElementById('saveHistory').checked,
+                autoDetectType: document.getElementById('autoDetect').checked
+            };
+
+            chrome.storage.local.set({ apiKeys, settings }, () => {
+                showMessage('Paramètres sauvegardés avec succès !', 'success');
+                
+                setTimeout(() => {
+                    window.close();
+                }, 1500);
+            });
+        }
+
+        function clearAllData() {
+            if (confirm('Êtes-vous sûr de vouloir effacer TOUTES les données (API Keys + historique) ?')) {
+                chrome.storage.local.clear(() => {
+                    showMessage('Toutes les données ont été effacées', 'success');
+                    setTimeout(() => {
+                        loadSettings();
+                    }, 1000);
+                });
+            }
+        }
+
+        function clearHistoryOnly() {
+            if (confirm('Êtes-vous sûr de vouloir effacer l\'historique des recherches ?')) {
+                chrome.storage.local.get(['apiKeys', 'settings'], (data) => {
+                    chrome.storage.local.set({
+                        apiKeys: data.apiKeys || {},
+                        settings: data.settings || {},
+                        searchHistory: []
+                    }, () => {
+                        showMessage('Historique effacé', 'success');
+                    });
+                });
+            }
+        }
+
+        function exportData() {
+            chrome.storage.local.get(null, (data) => {
+                const exportData = {
+                    ...data,
+                    apiKeys: {
+                        hunter: data.apiKeys?.hunter ? '***MASKED***' : '',
+                        ipinfo: data.apiKeys?.ipinfo ? '***MASKED***' : '',
+                        whoisxml: data.apiKeys?.whoisxml ? '***MASKED***' : '',
+                        abstract: data.apiKeys?.abstract ? '***MASKED***' : '',
+                        hibp: data.apiKeys?.hibp ? '***MASKED***' : '',
+                        shodan: data.apiKeys?.shodan ? '***MASKED***' : '',
+                        virustotal: data.apiKeys?.virustotal ? '***MASKED***' : ''
+                    }
+                };
+
+                const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `arkham-export-${Date.now()}.json`;
+                a.click();
+                
+                showMessage('Données exportées (API Keys masquées)', 'success');
+            });
+        }
+
+        function showMessage(message, type) {
+            const statusEl = document.getElementById('statusMessage');
+            
+            const icon = type === 'success' 
+                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+            
+            statusEl.innerHTML = icon + message;
+            statusEl.className = `status-message ${type}`;
+            statusEl.style.display = 'flex';
+
+            setTimeout(() => {
+                statusEl.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

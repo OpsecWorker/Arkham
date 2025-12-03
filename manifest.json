@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Arkham OSINT",
+  "version": "1.0.0",
+  "description": "OSINT Intelligence Platform - Email, IP, Domain, Phone, Username & Social Media lookup tool",
+  "author": "Arkham Team",
+
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "https://api.hunter.io/*",
+    "https://ipinfo.io/*",
+    "https://www.whoisxmlapi.com/*",
+    "https://phonevalidation.abstractapi.com/*",
+    "https://api.github.com/*",
+    "https://www.reddit.com/*",
+    "https://dns.google/*",
+    "https://dev.to/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["icon.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
